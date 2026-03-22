@@ -1,0 +1,415 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Algoritmo da Multiplicação</title>
+<style type="text/css">
+body{
+	background-color: #CCCCFF;
+	font-family: Arial, Verdana, Helvetica, sans-serif;
+}
+#main{
+	width: 1200px;
+}
+#instruc{
+	float: left;
+	width: 400px;
+	text-align: left;
+	visibility: hidden;
+}
+#algoritmo{
+	float: left;
+	width: 400px;
+	font-size: 75px;
+}
+#controle{
+	float: left;
+	width: 400px;
+}
+#ccorreto{
+	font-size: 50px;
+	color: #00CC00;
+	visibility: hidden;
+	position: absolute;
+}
+td{
+	text-align: center;
+}
+tr.vaium{
+	font-size: 25px;
+
+}
+td.traco{
+	background-color: #000000;
+	height: 5px;
+}
+input{
+	padding: 25px;
+	font-size: 25px;
+}
+a:link, a:active, a:visited{
+	color: #0000FF;
+	text-decoration: none;
+}
+a:hover{
+	color: #FFFFFF;
+}
+a.nulo:link, a.nulo:active, a.nulo:visited{
+	color: #0000FF;
+	text-decoration: none;
+}
+a.nulo:hover{
+	color: #FFFFFF;
+}
+a.certo:link, a.certo:active, a.certo:visited{
+	color: #00BB00;
+	text-decoration: none;
+}
+a.certo:hover{
+	color: #FFFFFF;
+}
+a.errado:link, a.errado:active, a.errado:visited{
+	color: #CC0000;
+	text-decoration: none;
+}
+a.errado:hover{
+	color: #FFFFFF;
+}
+a.selec:link, a.selec:active, a.selec:visited{
+	color: #FFFF00;
+	text-decoration: none;
+}
+a.selec:hover{
+	color: #FFFFFF;
+}
+</style>
+<script language="JavaScript">
+function novaConta(){
+	document.formulario.conferido.value = "false";
+	document.getElementById("ccorreto").style.visibility = "hidden";
+	document.formulario.selecionado.value = "0";
+	document.getElementById("a00b").innerHTML = "_";
+	document.getElementById("a00b").setAttribute("class", "nulo");
+	document.getElementById("a01b").innerHTML = "_";
+	document.getElementById("a01b").setAttribute("class", "nulo");
+	document.getElementById("a00a").innerHTML = "_";
+	document.getElementById("a00a").setAttribute("class", "nulo");
+	document.getElementById("a01a").innerHTML = "_";
+	document.getElementById("a01a").setAttribute("class", "nulo");
+	document.getElementById("a30").innerHTML = "_";
+	document.getElementById("a30").setAttribute("class", "nulo");
+	document.getElementById("a31").innerHTML = "_";
+	document.getElementById("a31").setAttribute("class", "nulo");
+	document.getElementById("a40").innerHTML = "_";
+	document.getElementById("a40").setAttribute("class", "nulo");
+	document.getElementById("a41").innerHTML = "_";
+	document.getElementById("a41").setAttribute("class", "nulo");
+	document.getElementById("a42").innerHTML = "_";
+	document.getElementById("a42").setAttribute("class", "nulo");
+	document.getElementById("a50").innerHTML = "_";
+	document.getElementById("a50").setAttribute("class", "nulo");
+	document.getElementById("a51").innerHTML = "_";
+	document.getElementById("a51").setAttribute("class", "nulo");
+	document.getElementById("a52").innerHTML = "_";
+	document.getElementById("a52").setAttribute("class", "nulo");
+	document.getElementById("a53").innerHTML = "_";
+	document.getElementById("a53").setAttribute("class", "nulo");
+	document.getElementById("a60").innerHTML = "_";
+	document.getElementById("a60").setAttribute("class", "nulo");
+	document.getElementById("a61").innerHTML = "_";
+	document.getElementById("a61").setAttribute("class", "nulo");
+	document.getElementById("a62").innerHTML = "_";
+	document.getElementById("a62").setAttribute("class", "nulo");
+	document.getElementById("a63").innerHTML = "_";
+	document.getElementById("a63").setAttribute("class", "nulo");
+	var t10, t11, t20, t21;
+	do{
+		t10 = Math.floor(Math.random() * 10);
+	}
+	while(t10 < 1);
+	t11 = Math.floor(Math.random() * 10);
+	do{
+		t20 = Math.floor(Math.random() * 10);
+	}
+	while(t20 < 1);
+	t21 = Math.floor(Math.random() * 10);
+	document.getElementById("t10").innerHTML = t10;
+	document.getElementById("t11").innerHTML = t11;
+	document.getElementById("t20").innerHTML = t20;
+	document.getElementById("t21").innerHTML = t21;
+	var r00b, r01b, r00a, r01a, r30, r31, r40, r41, r42, r50, r51, r52, r53, r60, r61, r62, r63;
+
+	r42 = ((t21 * t11) % 10);
+	document.formulario.r42.value = r42;
+
+	r01a = (((t21 * t11) - r42) / 10);
+	if(r01a == 0){
+		document.formulario.r01a.value = "_";
+	}
+	else{
+		document.formulario.r01a.value = r01a;
+	}
+
+	r41 = (((t21 * t10) + r01a) % 10);
+	document.formulario.r41.value = r41;
+
+	r00a = ((((t21 * t10) + r01a) - r41) / 10);
+	if(r00a == 0){
+		document.formulario.r00a.value = "_";
+	}
+	else{
+		document.formulario.r00a.value = r00a;
+	}
+
+	r40 = r00a;
+	if(r40 == 0){
+		document.formulario.r40.value = "_"
+	}
+	else{
+		document.formulario.r40.value = r40;
+	}
+
+	r53 = 0;
+	document.formulario.r53.value = r53;
+
+	r52 = ((t20 * t11) % 10);
+	document.formulario.r52.value = r52;
+
+	r01b = (((t20 * t11) - r52) / 10);
+	if(r01b == 0){
+		document.formulario.r01b.value = "_"
+	}
+	else{
+		document.formulario.r01b.value = r01b;
+	}
+
+	r51 = (((t20 * t10) + r01b) % 10);
+	document.formulario.r51.value = r51;
+
+	r00b = ((((t20 * t10) + r01b) - r51) / 10);
+	if(r00b == 0){
+		document.formulario.r00b.value = "_"
+	}
+	else{
+		document.formulario.r00b.value = r00b;
+	}
+
+	r50 = r00b;
+	if(r50 == 0){
+		document.formulario.r50.value = "_"
+	}
+	else{
+		document.formulario.r50.value = r50;
+	}
+
+	r63 = (r42 + r53) % 10;
+	document.formulario.r63.value = r63;
+
+	r62 = (r41 + r52) % 10;
+	document.formulario.r62.value = r62;
+
+	r31 = ((r41 + r52) - r62) / 10;
+	if(r31 == 0){
+		document.formulario.r31.value = "_"
+	}
+	else{
+		document.formulario.r31.value = r31;
+	}
+
+	r61 = (r31 + r40 + r51) % 10;
+	document.formulario.r61.value = r61;
+
+	r30 = ((r31 + r40 + r51) - r61) / 10;
+	if(r30 == 0){
+		document.formulario.r30.value = "_"
+	}
+	else{
+		document.formulario.r30.value = r30;
+	}
+
+	r60 = r30 + r50;
+	if(r60 == 0){
+		document.formulario.r60.value = "_"
+	}
+	else{
+		document.formulario.r60.value = r60;
+	}
+}
+function unselect(){
+	var campo, temp, correto, valor;
+	campo = document.formulario.selecionado.value;
+	if(campo != 0){
+		temp = "r" + campo;
+		correto = document.formulario[temp].value;
+		temp = "a" + campo;
+		valor = document.getElementById(temp).innerHTML;
+		if(valor == "_"){
+			document.getElementById(temp).setAttribute("class", "nulo");
+		}
+		else{
+			if(valor == correto){
+				document.getElementById(temp).setAttribute("class", "certo");
+			}
+			else{
+				document.getElementById(temp).setAttribute("class", "errado");
+			}
+		}
+		document.formulario.selecionado.value = 0;
+	}
+}
+function selecionar(campo){
+	if(document.formulario.conferido.value == "true") return 0;
+	unselect();
+	if(campo != 0){
+		var temp;
+		temp = "a" + campo;
+		document.getElementById(temp).setAttribute("class", "selec");
+		document.formulario.selecionado.value = campo;
+	}
+}
+function alterar(numero){
+	if(document.formulario.conferido.value == "true") return 0;
+	var selec, temp;
+	selec = document.formulario.selecionado.value;
+	if(selec == 0){
+		alert("Nenhum campo selecionado!");
+	}
+	else{
+		temp = "a" + selec;
+		document.getElementById(temp).innerHTML = numero;
+		checar();
+	}
+}
+function confere(){
+	if(document.formulario.conferido.value == "true") return 0;
+	unselect();
+	document.formulario.conferido.value = "true";
+	document.getElementById("a42").innerHTML = document.formulario.r42.value;
+	document.getElementById("a01a").innerHTML = document.formulario.r01a.value;
+	document.getElementById("a41").innerHTML = document.formulario.r41.value;
+	document.getElementById("a00a").innerHTML = document.formulario.r00a.value;
+	document.getElementById("a40").innerHTML = document.formulario.r40.value;
+	document.getElementById("a53").innerHTML = document.formulario.r53.value;
+	document.getElementById("a52").innerHTML = document.formulario.r52.value;
+	document.getElementById("a01b").innerHTML = document.formulario.r01b.value;
+	document.getElementById("a51").innerHTML = document.formulario.r51.value;
+	document.getElementById("a00b").innerHTML = document.formulario.r00b.value;
+	document.getElementById("a50").innerHTML = document.formulario.r50.value;
+	document.getElementById("a63").innerHTML = document.formulario.r63.value;
+	document.getElementById("a62").innerHTML = document.formulario.r62.value;
+	document.getElementById("a31").innerHTML = document.formulario.r31.value;
+	document.getElementById("a61").innerHTML = document.formulario.r61.value;
+	document.getElementById("a30").innerHTML = document.formulario.r30.value;
+	document.getElementById("a60").innerHTML = document.formulario.r60.value;
+}
+function checar(){
+	if(document.formulario.conferido.value == "true") return 0;
+	document.getElementById("ccorreto").style.visibility = "hidden";
+	if(document.formulario.r42.value != document.getElementById("a42").innerHTML) return 0;
+	if(document.formulario.r01a.value != document.getElementById("a01a").innerHTML) return 0;
+	if(document.formulario.r41.value != document.getElementById("a41").innerHTML) return 0;
+	if(document.formulario.r00a.value != document.getElementById("a00a").innerHTML) return 0;
+	if(document.formulario.r40.value != document.getElementById("a40").innerHTML) return 0;
+	if(document.formulario.r53.value != document.getElementById("a53").innerHTML) return 0;
+	if(document.formulario.r52.value != document.getElementById("a52").innerHTML) return 0;
+	if(document.formulario.r01b.value != document.getElementById("a01b").innerHTML) return 0;
+	if(document.formulario.r51.value != document.getElementById("a51").innerHTML) return 0;
+	if(document.formulario.r00b.value != document.getElementById("a00b").innerHTML) return 0;
+	if(document.formulario.r50.value != document.getElementById("a50").innerHTML) return 0;
+	if(document.formulario.r63.value != document.getElementById("a63").innerHTML) return 0;
+	if(document.formulario.r62.value != document.getElementById("a62").innerHTML) return 0;
+	if(document.formulario.r31.value != document.getElementById("a31").innerHTML) return 0;
+	if(document.formulario.r61.value != document.getElementById("a61").innerHTML) return 0;
+	if(document.formulario.r30.value != document.getElementById("a30").innerHTML) return 0;
+	if(document.formulario.r60.value != document.getElementById("a60").innerHTML) return 0;
+	unselect();
+	instructOff();
+	document.getElementById("ccorreto").style.visibility = "visible";
+	document.formulario.conferido.value = "true";
+}
+function instructOff(){
+	document.getElementById("instruc").style.visibility = "hidden";
+}
+function instructOn(){
+	document.getElementById("instruc").style.visibility = "visible";
+}
+</script>
+</head>
+<body>
+<center>
+<h1>Algoritmo da Multiplicação</h1>
+<div id="main">
+<div id="instruc">
+<div id="ccorreto">
+<p>CORRETO!!!</p>
+</div>
+<h2>Instruções</h2>
+<ul>
+<li>Os campos em azul são os que podem ser modificados.</li>
+<li>Para modificar um campo, basta clicar sobre ele e depois em um dos botões.</li>
+<li>Se um campo ficar vermelho, o seu valor está incorreto. Para modificá-lo, basta clicar sobre ele e em um dos botões.</li>
+<li>Se um campo ficar verde, seu valor está correto.</li>
+<li>Os campos menores representam os "vai um".</li>
+<li>Todos os "vai um" que forem necessários devem ser preenchidos.</li>
+<li>Os campos desnecessários devem ser mantidos como estão. Caso forem modificados, para voltar ao valor inicial, basta clicar sobre eles e em seguida no botão com um traço.</li>
+<li>Clique no botão "Conferir" para exibir a resposta, mas após isso não será mais possível modificar a conta atual.</li>
+<li>Se a conta estiver certa, aparecerá a mensagem "Correto".</li>
+<li>A primeira linha de "vai um" no topo é referente aos "vai um" do algarismo da esquerda do multiplicador.</li>
+<li>A segunda linha de "vai um" no topo é referente aos "vai um" do algarismo da direita do multiplicador.</li>
+<li><a href="#" onClick="instructOff();">Clique aqui para ocultar as instruções.</a></li>
+</ul>
+</div>
+<div id="algoritmo">
+<table>
+<tr class="vaium"><td></td><td></td><td><a id="a00b" href="#" onClick="selecionar('00b');">_</a></td><td><a id="a01b" href="#" onClick="selecionar('01b');">_</a></td><td></td></tr>
+<tr class="vaium"><td></td><td></td><td><a id="a00a" href="#" onClick="selecionar('00a');">_</a></td><td><a id="a01a" href="#" onClick="selecionar('01a');">_</a></td><td></td></tr>
+<tr><td></td><td></td><td></td><td id="t10">_</td><td id="t11">_</td></tr>
+<tr><td></td><td></td><td>x</td><td id="t20">_</td><td id="t21">_</td></tr>
+<tr><td colspan="5" class="traco"></td></tr>
+<tr class="vaium"><td></td><td><a id="a30" href="#" onClick="selecionar('30');">_</a></td><td><a id="a31" href="#" onClick="selecionar('31');">_</a></td><td></td><td></td></tr>
+<tr><td></td><td></td><td><a id="a40" href="#" onClick="selecionar('40');">_</a></td><td><a id="a41" href="#" onClick="selecionar('41');">_</a></td><td><a id="a42" href="#" onClick="selecionar('42');">_</a></td></tr>
+<tr><td>+</td><td><a id="a50" href="#" onClick="selecionar('50');">_</a></td><td><a id="a51" href="#" onClick="selecionar('51');">_</a></td><td><a id="a52" href="#" onClick="selecionar('52');">_</a></td><td><a id="a53" href="#" onClick="selecionar('53');">_</a></td></tr>
+<tr><td colspan="5" class="traco"></td></tr>
+<tr><td></td><td><a id="a60" href="#" onClick="selecionar('60');">_</a></td><td><a id="a61" href="#" onClick="selecionar('61');">_</a></td><td><a id="a62" href="#" onClick="selecionar('62');">_</a></td><td><a id="a63" href="#" onClick="selecionar('63');">_</a></td></tr>
+</table>
+</div>
+<div id="controle">
+<form name="formulario" id="formulario" action="#">
+<input type="hidden" name="r00a" id="r00a" value="_">
+<input type="hidden" name="r00b" id="r00b" value="_">
+<input type="hidden" name="r01a" id="r01a" value="_">
+<input type="hidden" name="r01b" id="r01b" value="_">
+<input type="hidden" name="r30" id="r30" value="_">
+<input type="hidden" name="r31" id="r31" value="_">
+<input type="hidden" name="r40" id="r40" value="_">
+<input type="hidden" name="r41" id="r41" value="_">
+<input type="hidden" name="r42" id="r42" value="_">
+<input type="hidden" name="r50" id="r50" value="-">
+<input type="hidden" name="r51" id="r51" value="_">
+<input type="hidden" name="r52" id="r52" value="_">
+<input type="hidden" name="r53" id="r53" value="_">
+<input type="hidden" name="r60" id="r60" value="_">
+<input type="hidden" name="r61" id="r61" value="_">
+<input type="hidden" name="r62" id="r62" value="_">
+<input type="hidden" name="r63" id="r63" value="_">
+<input type="hidden" name="conferido" id="conferido" value="false">
+<input type="hidden" name="selecionado" id="selecionado" value="0">
+<table style="border-spacing: 10px;">
+<tr><td><input type="button" name="b7" id="b7" value="7" onClick="alterar('7');"></td><td><input type="button" name="b8" id="b8" value="8" onClick="alterar('8');"></td><td><input type="button" name="b9" id="b9" value="9" onClick="alterar('9');"></td></tr>
+<tr><td><input type="button" name="b4" id="b4" value="4" onClick="alterar('4');"></td><td><input type="button" name="b5" id="b5" value="5" onClick="alterar('5');"></td><td><input type="button" name="b6" id="b6" value="6" onClick="alterar('6');"></td></tr>
+<tr><td><input type="button" name="b1" id="b1" value="1" onClick="alterar('1');"></td><td><input type="button" name="b2" id="b2" value="2" onClick="alterar('2');"></td><td><input type="button" name="b3" id="b3" value="3" onClick="alterar('3');"></td></tr>
+<tr><td><input type="button" name="b0" id="b0" value="0" onClick="alterar('0');"></td><td colspan="2"><input type="button" name="conf" id="conf" value="Conferir" onClick="confere();"></td></tr>
+<tr><td><input type="button" name="und" id="und" value="_" onClick="alterar('_')"></td><td colspan="2"><input type="button" name="novo" id="novo" value="Novo" onClick="novaConta();"></td></tr>
+<tr><td colspan="3"><a href="#" onClick="instructOn();">Para mais instruções clique aqui</a></td></tr>
+</table>
+</form>
+</div>
+<p align="right">PIBID UNESPAR - Campus União da Vitória</p>
+</div>
+</center>
+<script language="JavaScript">
+novaConta();
+</script>
+</body>
+</html>
+
